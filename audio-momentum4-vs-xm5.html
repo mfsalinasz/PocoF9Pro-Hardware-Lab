@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Acústico: Sennheiser Momentum 4 vs Sony WH-1000XM5 en POCO F9 Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <nav class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-3 flex-wrap">
+        <a href="./index.html" class="font-semibold tracking-tight text-[var(--foreground)] hover:text-[var(--primary)]">POCO F9 Pro Hardware Lab</a>
+        <span class="text-[var(--border)]">|</span>
+        <a href="./3d-gamesir-x3-pro.html" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Visor 3D GameSir X3 Pro</a>
+        <a href="./audio-momentum4-vs-xm5.html" class="font-semibold text-[var(--primary)]">Simulador Momentum 4 vs XM5</a>
+      </div>
+      <button id="btn-theme-toggle" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+        Cambiar tema
+      </button>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-3 sm:p-4 space-y-4">
+
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Simulador Acústico y Análisis: Momentum 4 vs WH-1000XM5</h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--success)] text-[var(--success)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            Sinergia óptima con POCO F9 Pro (aptX Adaptive)
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Comparativa basada en mediciones de 8 laboratorios (GRAS / B&amp;K 5128 / SoundGuys / RTINGS) · Fuente: POCO F9 Pro (Snapdragon 8 Elite Gen 5 · Bluetooth 6.0)
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="btn-play" class="btn-opt px-3.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer flex items-center gap-1.5">
+          <span id="play-icon">▶</span>
+          <span id="play-label">Escuchar simulación A/B</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-3 items-start">
+
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="p-2.5 border-b border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold">Perfil acústico activo (cambio instantáneo A/B):</span>
+            <span id="active-profile-tag" class="font-mono text-[var(--muted-foreground)]">Driver 42 mm · Escenario 118%</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs" id="profile-buttons">
+            <button data-profile="m4_stock" class="btn-opt active px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+              <div class="font-semibold">Momentum 4</div>
+              <div class="opacity-80 text-[11px]">De fábrica (Stock)</div>
+            </button>
+            <button data-profile="m4_eq" class="btn-opt px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+              <div class="font-semibold">Momentum 4 + EQ</div>
+              <div class="opacity-80 text-[11px]">-4 dB en 63 Hz (Pro)</div>
+            </button>
+            <button data-profile="xm5_stock" class="btn-opt px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+              <div class="font-semibold">Sony WH-1000XM5</div>
+              <div class="opacity-80 text-[11px]">Perfil de fábrica (Stock)</div>
+            </button>
+            <button data-profile="neutral" class="btn-opt px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+              <div class="font-semibold">Referencia Harman</div>
+              <div class="opacity-80 text-[11px]">Curva neutra (0 dB)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-medium">Respuesta en Frecuencia Medida (desviación vs objetivo Harman) + Espectro en vivo</span>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 rounded bg-[#0ea5e9] inline-block"></span>M4 Stock</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 rounded bg-[#22c55e] inline-block"></span>M4 + EQ</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 rounded bg-[#f97316] inline-block"></span>Sony XM5</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="fr-canvas" class="plot rounded-lg border border-[var(--border)]" style="height: 290px;"></canvas>
+          </div>
+
+          <div id="sound-insight" class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="p-3 border-t border-[var(--border)] bg-[var(--content)] space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="font-medium">Pista de prueba sintetizada (Web Audio):</div>
+              <div class="grid grid-cols-2 gap-1.5" id="track-buttons">
+                <button data-track="edm" class="btn-opt active px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Sub-Bass / EDM</div>
+                  <div class="text-[11px] opacity-75">35 Hz vs 120 Hz boom</div>
+                </button>
+                <button data-track="vocal" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Voces / Acústico</div>
+                  <div class="text-[11px] opacity-75">Medios 1–3 kHz y aire</div>
+                </button>
+                <button data-track="gaming" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Gaming / Cine</div>
+                  <div class="text-[11px] opacity-75">Escena estéreo + pasos</div>
+                </button>
+                <button data-track="rock" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Rock / Metal</div>
+                  <div class="text-[11px] opacity-75">Separación + platillos</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-medium">Simulador ANC (ruido externo real):</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="chk-anc" type="checkbox" checked class="w-3.5 h-3.5" />
+                  <span>ANC Activo</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5" id="env-buttons">
+                <button data-env="quiet" class="btn-opt active px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Casa / Silencio</div>
+                  <div class="text-[11px] opacity-75">~32 dB ambiente</div>
+                </button>
+                <button data-env="metro" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Metro / Tráfico</div>
+                  <div class="text-[11px] opacity-75">Retumbe 60–300 Hz</div>
+                </button>
+                <button data-env="cafe" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Cafetería / Voces</div>
+                  <div class="text-[11px] opacity-75">Charla 0.5–3 kHz</div>
+                </button>
+                <button data-env="plane" class="btn-opt px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer text-left">
+                  <div class="font-medium">Cabina de Avión</div>
+                  <div class="text-[11px] opacity-75">Motor constante 85 dB</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+            <label class="flex items-center gap-2 min-w-[200px] flex-1">
+              <span class="text-[var(--muted-foreground)] whitespace-nowrap">Volumen simulación:</span>
+              <input id="slider-vol" type="range" min="0" max="100" value="65" class="flex-1 cursor-pointer" />
+              <span id="val-vol" class="font-mono tabular-nums w-9 text-right">65%</span>
+            </label>
+            <span class="text-[11px] text-[var(--muted-foreground)]">
+              Tip: Usa audífonos (incluso los mismos Momentum 4 o XM5) y alterna entre los 4 botones de arriba mientras suena para notar el cambio exacto.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="space-y-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Escenario Sonoro y Aislamiento ANC</h2>
+            <span id="stage-badge" class="font-mono text-[11px] px-2 py-0.5 rounded border border-[var(--border)]">Amplio · Detallado</span>
+          </div>
+          <canvas id="stage-canvas" class="plot rounded-lg border border-[var(--border)]" style="height: 175px;"></canvas>
+          <div id="anc-readout" class="grid grid-cols-3 gap-1.5 font-mono tabular-nums text-center"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Rendimiento en POCO F9 Pro</h2>
+            <span class="text-[11px] font-mono text-[var(--muted-foreground)]">BT 6.0 · SD 8 Elite G5</span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-rf" class="font-medium">Saturación Wi-Fi / Bluetooth (entorno)</label>
+              <span id="val-rf" class="font-mono tabular-nums text-[var(--muted-foreground)]">Baja (Casa)</span>
+            </div>
+            <input id="slider-rf" type="range" min="0" max="100" value="20" class="w-full cursor-pointer" />
+          </div>
+
+          <div id="codec-cards" class="space-y-1.5"></div>
+
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold">Test de latencia visual (Gaming 185 Hz)</span>
+              <button id="btn-ping" class="btn-opt px-2 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] cursor-pointer font-medium">
+                Probar disparo
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
+              <div id="lat-usbc" class="p-1.5 rounded border border-[var(--border)] bg-[var(--card)]">
+                <div class="font-sans font-medium text-[var(--foreground)]">M4 USB-C</div>
+                <div class="text-[var(--success)]">~15 ms</div>
+              </div>
+              <div id="lat-aptx" class="p-1.5 rounded border border-[var(--border)] bg-[var(--card)]">
+                <div class="font-sans font-medium text-[var(--foreground)]">M4 aptX Adp</div>
+                <div class="text-[var(--success)]">~65 ms</div>
+              </div>
+              <div id="lat-ldac" class="p-1.5 rounded border border-[var(--border)] bg-[var(--card)]">
+                <div class="font-sans font-medium text-[var(--foreground)]">XM5 LDAC</div>
+                <div class="text-[var(--warning)]">~210 ms</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-[var(--muted-foreground)]">
+              Al pulsar "Probar disparo" verás el destello al instante y escucharás el retraso real de cada conexión. Con aptX Adaptive en el POCO F9 Pro, el desfase es 3× menor que en los XM5.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-3 items-start">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3 text-xs">
+        <div>
+          <h2 class="text-sm font-semibold">Evaluador comparativo de compra</h2>
+          <p class="text-[var(--muted-foreground)] mt-0.5">Ajusta el peso de cada criterio para calcular la puntuación ponderada.</p>
+        </div>
+
+        <div class="space-y-2.5" id="weight-sliders">
+          <label class="block space-y-1">
+            <div class="flex justify-between"><span>Calidad de sonido, detalle y escena</span><span id="w-sound-v" class="font-mono">9 / 10</span></div>
+            <input id="w-sound" type="range" min="0" max="10" value="9" class="w-full cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between"><span>Cancelación de ruido (ANC avión/metro)</span><span id="w-anc-v" class="font-mono">6 / 10</span></div>
+            <input id="w-anc" type="range" min="0" max="10" value="6" class="w-full cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between"><span>Batería (60 h vs 30 h)</span><span id="w-bat-v" class="font-mono">8 / 10</span></div>
+            <input id="w-bat" type="range" min="0" max="10" value="8" class="w-full cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between"><span>Gaming y baja latencia (POCO F9 Pro)</span><span id="w-game-v" class="font-mono">8 / 10</span></div>
+            <input id="w-game" type="range" min="0" max="10" value="8" class="w-full cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between"><span>Llamadas y micrófono en calle</span><span id="w-mic-v" class="font-mono">4 / 10</span></div>
+            <input id="w-mic" type="range" min="0" max="10" value="4" class="w-full cursor-pointer" />
+          </label>
+        </div>
+
+        <div id="verdict-box" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2"></div>
+      </section>
+
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3 text-xs overflow-x-auto">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-semibold">Comparativa Técnica en POCO F9 Pro</h2>
+          <span class="text-[var(--muted-foreground)]">Datos verificados de laboratorio</span>
+        </div>
+        <table class="w-full text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-1.5 pr-3 font-medium">Categoría</th>
+              <th class="py-1.5 px-3 font-medium">Sennheiser Momentum 4</th>
+              <th class="py-1.5 px-3 font-medium">Sony WH-1000XM5</th>
+              <th class="py-1.5 pl-3 font-medium">Ganador</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-3 font-medium">Transductor y Escena</td>
+              <td class="py-2 px-3">42 mm dinámico · Escena más amplia y limpia</td>
+              <td class="py-2 px-3">30 mm fibra carbono · Más íntimo / cerrado</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Firma de Graves</td>
+              <td class="py-2 px-3">Sub-grave profundo (+7.9 dB @ 30 Hz), medio-grave limpio (+2.4 dB)</td>
+              <td class="py-2 px-3">Medio-grave inflado (+6.0 dB @ 100–200 Hz), invade voces</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Medios y Agudos</td>
+              <td class="py-2 px-3">Voces más nítidas, agudos crujientes con aire (10–15 kHz)</td>
+              <td class="py-2 px-3">Medios velados (-4.8 dB @ 1.5 kHz), agudos oscuros (-7 dB)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Códec en POCO F9 Pro</td>
+              <td class="py-2 px-3"><strong>aptX Adaptive</strong> (24-bit/96 kHz, 279–420 kbps, muy estable)</td>
+              <td class="py-2 px-3"><strong>LDAC</strong> (24-bit/96 kHz, hasta 990 kbps, sensible a interferencia)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--foreground)]">Empate técnico*</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Audio por Cable USB-C</td>
+              <td class="py-2 px-3"><strong>Sí (DAC USB-C integrado</strong> 16-bit/48 kHz directo al F9 Pro)</td>
+              <td class="py-2 px-3"><strong>No</strong> (solo jack 3.5 mm; F9 Pro no tiene jack, exige dongle)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Latencia Bluetooth</td>
+              <td class="py-2 px-3">~55–80 ms (aptX Adaptive Baja Latencia)</td>
+              <td class="py-2 px-3">~180–240 ms (LDAC / AAC)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Cancelación de Ruido</td>
+              <td class="py-2 px-3">Muy buena (~25 dB / ~78% reducción), menos fuerte en voces</td>
+              <td class="py-2 px-3">Referencia (~30–31 dB / ~88% reducción, ~5 dB superior)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--warning)]">Sony XM5</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Batería real (ANC ON)</td>
+              <td class="py-2 px-3"><strong>56–62 horas</strong> (RTINGS: 62.3 h · SoundGuys: 56.3 h)</td>
+              <td class="py-2 px-3">27–32 horas (RTINGS: 27 h · SoundGuys: 31.9 h)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--success)]">Momentum 4 (2×)</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Micrófono en llamadas</td>
+              <td class="py-2 px-3">Correcto en interior, sufre con ruido fuerte en calle</td>
+              <td class="py-2 px-3">Excelente (8 micrófonos con cancelación de ruido en viento/calle)</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--warning)]">Sony XM5</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">Peso y Durabilidad</td>
+              <td class="py-2 px-3">293 g · Bisagras sólidas (cuidar de sudor en copa izquierda)</td>
+              <td class="py-2 px-3">250 g (más ligero) · Historial conocido de bisagras frágiles</td>
+              <td class="py-2 pl-3 font-semibold text-[var(--foreground)]">Depende de uso</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-[11px] text-[var(--muted-foreground)]">
+          *LDAC alcanza mayor bitrate pico (990 kbps vs 420 kbps de aptX Adaptive), pero en el POCO F9 Pro la diferencia de resolución real la domina el transductor de 42 mm y la afinación más limpia del Momentum 4, además de que aptX Adaptive corta mucho menos en exteriores y ofrece 3× menor latencia.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="./js/theme.js"></script>
+  <script src="./js/audio-sim.js"></script>
+</body>
+</html>
