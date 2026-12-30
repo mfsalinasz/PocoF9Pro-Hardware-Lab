@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POCO F9 Pro Hardware Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen antialiased">
+  <nav class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 font-semibold text-sm tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
+        <span>POCO F9 Pro Hardware Lab</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/mfsalinasz/PocoF9Pro-Hardware-Lab" target="_blank" rel="noopener" class="text-[var(--muted-foreground)] hover:text-[var(--primary)]">GitHub</a>
+        <button id="btn-theme-toggle" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+          Modo claro
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+    <section class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+        <span>WebGL 1.0</span>
+        <span>·</span>
+        <span>Web Audio API</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">
+        Pruebas de hardware y audio para POCO F9 Pro
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+        Dos simuladores hechos con WebGL y Web Audio para revisar medidas físicas en 3D (escala 1:1 en milímetros) y comparar perfiles de sonido/códecs Bluetooth con el <strong class="text-[var(--foreground)]">POCO F9 Pro</strong>.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)] transition-colors">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold border border-[var(--primary)] text-[var(--primary)]">WebGL 3D · 1:1 mm</span>
+            <span class="font-mono text-[var(--success)]">ENCAJA SIN FUNDA</span>
+          </div>
+          <h2 class="text-lg font-semibold">GameSir X3 Pro + POCO F9 Pro (3D)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Modelo interactivo a escala real para revisar la apertura telescópica (157.49 / 180 mm), el espacio para el módulo de cámaras (11.6 / 12.5 mm), la separación con el cooler Peltier de 900 mm² y la entrada del USB-C derecho.
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
+            <li>• Modo Rayos X y animación de despiece</li>
+            <li>• Simulación de grosor de funda (0 a 2.4 mm)</li>
+            <li>• Desplazamiento lateral del cooler y vista térmica</li>
+            <li>• Cotas en milímetros proyectadas sobre el modelo</li>
+          </ul>
+        </div>
+        <a href="./3d-gamesir-x3-pro.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition-opacity">
+          Abrir visor 3D →
+        </a>
+      </article>
+
+      <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--primary)] transition-colors">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold border border-[var(--primary)] text-[var(--primary)]">Web Audio DSP</span>
+            <span class="font-mono text-[var(--success)]">aptX Adaptive 24/96</span>
+          </div>
+          <h2 class="text-lg font-semibold">Sennheiser Momentum 4 vs Sony WH-1000XM5</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Comparador A/B en vivo basado en curvas de respuesta medidas (GRAS / B&amp;K 5128 / SoundGuys / RTINGS) usando filtros de 10 bandas, control de anchura estéreo Mid/Side y simulación de ruido externo con ANC.
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
+            <li>• Cambio instantáneo entre Momentum 4, M4 + EQ, XM5 y referencia Harman</li>
+            <li>• Simulación de entornos (Casa, Metro, Cafetería, Avión)</li>
+            <li>• Comparativa de aptX Adaptive vs LDAC y latencia en juegos</li>
+            <li>• Calculadora de puntuación según prioridades de uso</li>
+          </ul>
+        </div>
+        <a href="./audio-momentum4-vs-xm5.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition-opacity">
+          Abrir simulador de audio →
+        </a>
+      </article>
+    </section>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+      <h3 class="text-sm font-semibold mb-3">Especificaciones del POCO F9 Pro usadas en el proyecto</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Dimensiones</div>
+          <div class="font-mono font-semibold mt-1">157.49 × 75.25 × 8.79 mm</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Grosor con cámara</div>
+          <div class="font-mono font-semibold mt-1">11.60 mm (206 g)</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">SoC y pantalla</div>
+          <div class="font-mono font-semibold mt-1">SD 8 Elite G5 · 6.59" 185Hz</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Bluetooth 6.0</div>
+          <div class="font-mono font-semibold mt-1">aptX Adaptive · LDAC · LHDC</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/theme.js"></script>
+</body>
+</html>
