@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reconstrucción 3D: POCO F9 Pro + GameSir X3 Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <nav class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-3 flex-wrap">
+        <a href="./index.html" class="font-semibold tracking-tight text-[var(--foreground)] hover:text-[var(--primary)]">POCO F9 Pro Hardware Lab</a>
+        <span class="text-[var(--border)]">|</span>
+        <a href="./3d-gamesir-x3-pro.html" class="font-semibold text-[var(--primary)]">Visor 3D GameSir X3 Pro</a>
+        <a href="./audio-momentum4-vs-xm5.html" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Simulador Momentum 4 vs XM5</a>
+      </div>
+      <button id="btn-theme-toggle" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+        Cambiar tema
+      </button>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-3 sm:p-4 space-y-3">
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Reconstrucción 3D a Escala (1:1 mm)</h1>
+          <span id="global-verdict-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)]">
+            <span id="global-verdict-dot" class="w-2 h-2 rounded-full"></span>
+            <span id="global-verdict-text">ENCAJA BIEN (SIN FUNDA)</span>
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          POCO F9 Pro (157.49 × 75.25 × 8.79 mm · 11.6 mm con cámara) en GameSir X3 Pro (110–180 mm · 12.5 mm máx.)
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs">
+        <button id="btn-autorotate" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+          Rotación auto
+        </button>
+        <button id="btn-reset-cam" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+          Restablecer vista
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-3 items-start">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="flex items-center gap-1.5 p-2 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium mr-1">Vistas:</span>
+          <button data-view="front34" class="preset-btn active px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">3/4 Frontal</button>
+          <button data-view="rear34" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">3/4 Trasera + Cooler</button>
+          <button data-view="topCut" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">Perfil Superior (Grosor)</button>
+          <button data-view="camZoom" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">Zoom Isla Cámara</button>
+          <button data-view="usbcZoom" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">Zoom USB-C</button>
+          <button data-view="frontFlat" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer">Frontal CAD</button>
+        </div>
+
+        <div id="viewport" class="viewport-wrap">
+          <canvas id="gl-canvas" class="gl-layer"></canvas>
+          <canvas id="hud-canvas" class="hud-layer"></canvas>
+
+          <div class="absolute top-2.5 left-2.5 pointer-events-none flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--border)] text-[var(--muted-foreground)] backdrop-blur-sm">
+              Arrastra: rotar · Rueda/Pellizco: zoom · Clic der.: mover
+            </span>
+          </div>
+
+          <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 text-xs">
+            <button id="toggle-xray" class="chip-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-sm cursor-pointer">
+              Rayos X
+            </button>
+            <button id="toggle-dims" class="chip-btn active px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-sm cursor-pointer">
+              Cotas mm
+            </button>
+          </div>
+
+          <div id="collision-banner" class="hidden absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto max-w-md px-3 py-2 rounded-lg border text-xs backdrop-blur-md"></div>
+
+          <div class="absolute bottom-2.5 right-2.5 pointer-events-none hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--card)]/85 border border-[var(--border)] text-xs font-mono tabular-nums text-[var(--muted-foreground)]">
+            <span id="hud-total-width">Ancho total: 254.95 mm</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border-t border-[var(--border)] bg-[var(--content)] text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-explode" class="font-medium">Ensamblaje / Despiece</label>
+              <span id="val-explode" class="font-mono tabular-nums text-[var(--muted-foreground)]">0% (Encajado)</span>
+            </div>
+            <input id="slider-explode" type="range" min="0" max="100" value="0" class="w-full cursor-pointer" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label for="slider-cooler" class="font-medium">Desplazar Cooler (estiramiento asim.)</label>
+              <span id="val-cooler" class="font-mono tabular-nums text-[var(--muted-foreground)]">0.0 mm (Centro)</span>
+            </div>
+            <input id="slider-cooler" type="range" min="-14" max="10" step="0.5" value="0" class="w-full cursor-pointer" />
+          </div>
+        </div>
+      </section>
+
+      <aside class="space-y-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-3 text-xs">
+          <h2 class="text-sm font-semibold">Simulación de Ajuste</h2>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-medium">Funda del celular</span>
+              <span id="val-case" class="font-mono tabular-nums text-[var(--muted-foreground)]">Sin funda (0.0 mm)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5" id="case-buttons">
+              <button data-case="0" class="chip-btn active px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+                <div class="font-medium">Sin funda</div>
+                <div class="text-[var(--muted-foreground)]">Recomendado</div>
+              </button>
+              <button data-case="0.8" class="chip-btn px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+                <div class="font-medium">Ultra-fina (0.8 mm)</div>
+                <div class="text-[var(--muted-foreground)]">Muy al límite</div>
+              </button>
+              <button data-case="1.5" class="chip-btn px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+                <div class="font-medium">Funda caja (1.5 mm)</div>
+                <div class="text-[var(--muted-foreground)]">Choca / USB corto</div>
+              </button>
+              <button data-case="2.4" class="chip-btn px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] cursor-pointer text-left">
+                <div class="font-medium">Gruesa (2.4 mm)</div>
+                <div class="text-[var(--muted-foreground)]">Incompatible</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="chk-cooler" type="checkbox" checked class="accent-[var(--primary)] w-3.5 h-3.5" />
+              <span>Cooler 12W activo</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="chk-grips" type="checkbox" checked class="accent-[var(--primary)] w-3.5 h-3.5" />
+              <span>Grips traseros</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="chk-thermal" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5" />
+              <span>Mapa térmico SoC</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="chk-cutaway" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5" />
+              <span>Ver zona holgura</span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+            <span class="font-medium">Color POCO F9 Pro</span>
+            <div class="flex items-center gap-1.5" id="color-buttons">
+              <button data-color="black" class="chip-btn active px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Negro</button>
+              <button data-color="white" class="chip-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Blanco</button>
+              <button data-color="green" class="chip-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Aurora</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Análisis de Holguras</h2>
+            <span class="text-[var(--muted-foreground)] font-mono">Unidad: mm</span>
+          </div>
+
+          <div id="clearance-list" class="space-y-2"></div>
+
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <div class="font-semibold text-[var(--foreground)]">Detalles clave de este combo:</div>
+            <p>• <strong class="text-[var(--foreground)]">Botones libres:</strong> Con el USB-C a la derecha, volumen y encendido quedan arriba, sin aplastarse.</p>
+            <p>• <strong class="text-[var(--foreground)]">Isla de cámaras (11.6 mm):</strong> Entra en el rebaje izquierdo del X3 Pro (12.5 mm máx.) solo <strong>sin funda</strong>.</p>
+            <p>• <strong class="text-[var(--foreground)]">Contacto Peltier:</strong> El módulo sobresale 2.8 mm pero queda a ~12.5 mm del ventilador. Si notas &lt;0.8 mm de luz en un borde por la altura del USB-C, un pad térmico de 0.5–1 mm iguala el contacto.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto text-xs">
+      <table class="w-full text-left border-collapse min-w-[540px]">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+            <th class="py-1.5 pr-3 font-medium">Parámetro mecánico</th>
+            <th class="py-1.5 px-3 font-medium">POCO F9 Pro</th>
+            <th class="py-1.5 px-3 font-medium">GameSir X3 Pro</th>
+            <th class="py-1.5 pl-3 font-medium">Margen / Resultado</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)] font-mono tabular-nums">
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium">Longitud (en horizontal)</td>
+            <td class="py-1.5 px-3">157.49 mm</td>
+            <td class="py-1.5 px-3">110.0 – 180.0 mm</td>
+            <td class="py-1.5 pl-3 font-sans text-[var(--success)]">+22.51 mm libres (68% de extensión)</td>
+          </tr>
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium">Alto en horizontal (ancho tel.)</td>
+            <td class="py-1.5 px-3">75.25 mm</td>
+            <td class="py-1.5 px-3">68.0 – 95.0 mm (cuerpo 93.27)</td>
+            <td class="py-1.5 pl-3 font-sans text-[var(--success)]">Centrado, agarre firme y estable</td>
+          </tr>
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium">Grosor cuerpo / con cámaras</td>
+            <td class="py-1.5 px-3">8.79 mm / 11.60 mm</td>
+            <td class="py-1.5 px-3">Hasta 12.50 mm c/ cámara</td>
+            <td class="py-1.5 pl-3 font-sans text-[var(--success)]">+0.90 mm libre en isla (sin funda)</td>
+          </tr>
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium">Placa Peltier vs Isla cámaras</td>
+            <td class="py-1.5 px-3">Isla en 25% sup. (~39 mm)</td>
+            <td class="py-1.5 px-3">Placa 30×30 mm (900 mm²)</td>
+            <td class="py-1.5 pl-3 font-sans text-[var(--success)]">~12.5 mm libres hasta carcasa fan</td>
+          </tr>
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium">Peso total en mano</td>
+            <td class="py-1.5 px-3">206 g</td>
+            <td class="py-1.5 px-3">322.2 g</td>
+            <td class="py-1.5 pl-3 font-sans text-[var(--foreground)]">528.2 g (similar a Steam Deck Lite)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="./js/theme.js"></script>
+  <script src="./js/x3pro-3d.js"></script>
+</body>
+</html>
